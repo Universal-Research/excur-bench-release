@@ -1,0 +1,409 @@
+{
+  "profile_version": "public-1",
+  "provenance": "Aggregate calibration profile derived from one restricted cold-chain logger series. The raw series is not redistributed. Absolute dates and device identifiers are removed.",
+  "source": {
+    "path": "config/real_series_profile_public.json",
+    "sha256": "not published (restricted real anchor)",
+    "note": "Public profile; raw series withheld."
+  },
+  "device": {
+    "device": "cold-chain logger"
+  },
+  "summary": {
+    "n_readings": 16000,
+    "interval_seconds": 600,
+    "interval_min": 10,
+    "span_days": 111.10416666666667,
+    "span_text": "111 days 02:30:00",
+    "min_c": -20.5,
+    "max_c": 24.6,
+    "mean_c": -15.12493125,
+    "sd_c_sample": 3.7528952918667233,
+    "sd_c_population": 3.7527780120563268,
+    "median_c": -16.0,
+    "quantiles": {
+      "q00": -20.5,
+      "q01": -20.1,
+      "q05": -19.8,
+      "q10": -19.3,
+      "q25": -17.9,
+      "q50": -16.0,
+      "q75": -13.0,
+      "q90": -10.6,
+      "q95": -7.6,
+      "q99": -3.2,
+      "q100": 24.6
+    },
+    "zero_readings": 1
+  },
+  "bands": {
+    "contractual": {
+      "low_c": -21.5,
+      "high_c": -20.5,
+      "type": "contractual",
+      "source": "B/L setpoint -21.0 C +/- 0.5",
+      "n_in": 3,
+      "n_above": 15997,
+      "n_below": 0,
+      "pct_in": 0.01875,
+      "pct_above": 99.98125,
+      "pct_below": 0.0,
+      "runs": {
+        "count": 3,
+        "count_by_direction": {
+          "above": 2,
+          "in": 1
+        },
+        "length_readings": {
+          "min": 3,
+          "median": 479.0,
+          "mean": 5333.333333333333,
+          "p90": 12510.2,
+          "p99": 15217.22,
+          "max": 15518
+        },
+        "length_minutes": {
+          "min": 30,
+          "median": 4790.0,
+          "max": 155180
+        },
+        "longest": {
+          "direction": "above",
+          "start_idx": 482,
+          "end_idx": 15999,
+          "readings": 15518,
+          "minutes": 155180
+        },
+        "longest_by_direction": {
+          "above": 155180,
+          "in": 30
+        }
+      }
+    },
+    "user": {
+      "low_c": -20.0,
+      "high_c": -18.0,
+      "type": "user",
+      "source": "User-provided operational band; pending documentary confirmation",
+      "n_in": 3695,
+      "n_above": 12143,
+      "n_below": 162,
+      "pct_in": 23.09375,
+      "pct_above": 75.89375,
+      "pct_below": 1.0125,
+      "runs": {
+        "count": 1085,
+        "count_by_direction": {
+          "above": 473,
+          "below": 70,
+          "in": 542
+        },
+        "length_readings": {
+          "min": 1,
+          "median": 6.0,
+          "mean": 14.746543778801843,
+          "p90": 9.0,
+          "p99": 53.480000000000246,
+          "max": 8647
+        },
+        "length_minutes": {
+          "min": 10,
+          "median": 60.0,
+          "max": 86470
+        },
+        "longest": {
+          "direction": "above",
+          "start_idx": 7353,
+          "end_idx": 15999,
+          "readings": 8647,
+          "minutes": 86470
+        },
+        "longest_by_direction": {
+          "above": 86470,
+          "below": 130,
+          "in": 740
+        }
+      }
+    },
+    "user_shift_low": {
+      "low_c": -21.0,
+      "high_c": -19.0,
+      "type": "analysis",
+      "source": "User band shifted -1 C for sensitivity",
+      "n_in": 2254,
+      "n_above": 13746,
+      "n_below": 0,
+      "pct_in": 14.0875,
+      "pct_above": 85.9125,
+      "pct_below": 0.0,
+      "runs": {
+        "count": 875,
+        "count_by_direction": {
+          "above": 438,
+          "in": 437
+        },
+        "length_readings": {
+          "min": 1,
+          "median": 7.0,
+          "mean": 18.285714285714285,
+          "p90": 12.0,
+          "p99": 49.51999999999998,
+          "max": 8952
+        },
+        "length_minutes": {
+          "min": 10,
+          "median": 70.0,
+          "max": 89520
+        },
+        "longest": {
+          "direction": "above",
+          "start_idx": 7048,
+          "end_idx": 15999,
+          "readings": 8952,
+          "minutes": 89520
+        },
+        "longest_by_direction": {
+          "above": 89520,
+          "in": 700
+        }
+      }
+    },
+    "user_shift_high": {
+      "low_c": -19.0,
+      "high_c": -17.0,
+      "type": "analysis",
+      "source": "User band shifted +1 C for sensitivity",
+      "n_in": 3316,
+      "n_above": 10560,
+      "n_below": 2124,
+      "pct_in": 20.725,
+      "pct_above": 66.0,
+      "pct_below": 13.275,
+      "runs": {
+        "count": 1807,
+        "count_by_direction": {
+          "above": 487,
+          "below": 417,
+          "in": 903
+        },
+        "length_readings": {
+          "min": 1,
+          "median": 3.0,
+          "mean": 8.854454897620366,
+          "p90": 6.0,
+          "p99": 50.88000000000011,
+          "max": 7972
+        },
+        "length_minutes": {
+          "min": 10,
+          "median": 30.0,
+          "max": 79720
+        },
+        "longest": {
+          "direction": "above",
+          "start_idx": 8028,
+          "end_idx": 15999,
+          "readings": 7972,
+          "minutes": 79720
+        },
+        "longest_by_direction": {
+          "above": 79720,
+          "below": 700,
+          "in": 740
+        }
+      }
+    }
+  },
+  "runs": {
+    "binary_in_out": {
+      "count": 1085,
+      "count_by_direction": {
+        "in": 542,
+        "out": 543
+      },
+      "length_readings": {
+        "min": 1,
+        "median": 6.0,
+        "mean": 14.746543778801843,
+        "p90": 9.0,
+        "p99": 53.480000000000246,
+        "max": 8647
+      },
+      "length_minutes": {
+        "min": 10,
+        "median": 60.0,
+        "max": 86470
+      },
+      "longest": {
+        "direction": "out",
+        "start_idx": 7353,
+        "end_idx": 15999,
+        "readings": 8647,
+        "minutes": 86470
+      },
+      "longest_by_direction": {
+        "in": 740,
+        "out": 86470
+      }
+    },
+    "outside_band_runs": 543,
+    "in_band_runs": 542,
+    "three_state": {
+      "count": 1085,
+      "count_by_direction": {
+        "above": 473,
+        "below": 70,
+        "in": 542
+      },
+      "length_readings": {
+        "min": 1,
+        "median": 6.0,
+        "mean": 14.746543778801843,
+        "p90": 9.0,
+        "p99": 53.480000000000246,
+        "max": 8647
+      },
+      "length_minutes": {
+        "min": 10,
+        "median": 60.0,
+        "max": 86470
+      },
+      "longest": {
+        "direction": "above",
+        "start_idx": 7353,
+        "end_idx": 15999,
+        "readings": 8647,
+        "minutes": 86470
+      },
+      "longest_by_direction": {
+        "above": 86470,
+        "below": 130,
+        "in": 740
+      }
+    },
+    "constant_value": {
+      "longest_constant_run_readings": 48,
+      "longest_constant_run_value_c": -11.5,
+      "longest_constant_run_start_idx": 14484,
+      "runs_of_two_or_more": 1745
+    }
+  },
+  "autocorrelation": {
+    "lags_readings": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      12,
+      36,
+      144
+    ],
+    "lags_minutes": [
+      10,
+      20,
+      30,
+      40,
+      60,
+      120,
+      360,
+      1440
+    ],
+    "full_series": {
+      "1": 0.9912743872024531,
+      "2": 0.973592035864423,
+      "3": 0.9505921901200934,
+      "4": 0.9289419626634086,
+      "6": 0.9043318807752299,
+      "12": 0.9177539861400538,
+      "36": 0.8645291780970921,
+      "144": 0.827743846723279
+    },
+    "stable_segment": {
+      "1": 0.9069654987316353,
+      "2": 0.7217449446004627,
+      "3": 0.4762486859379261,
+      "4": 0.24691332547623093,
+      "6": 0.013114009573814745,
+      "12": 0.34330578756397306,
+      "36": 0.08437391123692325,
+      "144": 0.1196676520082543
+    }
+  },
+  "stable_segment": {
+    "definition": "first reading <= -18 C through last reading <= -18 C",
+    "start_idx": 215,
+    "end_idx": 7352,
+    "n": 7138,
+    "min_c": -20.5,
+    "max_c": -9.1,
+    "mean_c": -17.91011487811712,
+    "sd_c": 1.5907929057261028,
+    "ar1_phi": 0.9069654987316353,
+    "ar1_sigma": 0.6700965946196888,
+    "ar1_stationary_sd": 1.5909040084455446,
+    "ar2_phi1": 1.4224825926400884,
+    "ar2_phi2": -0.5683976894704249,
+    "ar2_lag2_acf": 0.7217449446004627
+  },
+  "regimes": {
+    "pull_down": {
+      "definition": "readings before the first value <= -15 C",
+      "n": 94,
+      "stats": {
+        "start_idx": 0,
+        "end_idx": 93,
+        "n": 94,
+        "min_c": -15.0,
+        "max_c": 24.6,
+        "mean_c": -3.6968085106382977,
+        "sd_c": 8.01042938625545,
+        "in_user_band_pct": 0.0,
+        "above_user_band_pct": 100.0,
+        "below_user_band_pct": 0.0
+      }
+    },
+    "R1_stable": {
+      "definition": "start through the reading before the final above-band run",
+      "start_idx": 0,
+      "end_idx": 7352,
+      "n": 7353,
+      "min_c": -20.5,
+      "max_c": 24.6,
+      "mean_c": -17.6828505371957,
+      "sd_c": 2.444888392323218,
+      "in_user_band_pct": 50.2515979872161,
+      "above_user_band_pct": 47.54521963824289,
+      "below_user_band_pct": 2.203182374541004
+    },
+    "R2_warm_tail": {
+      "definition": "final above-band run to the end of the series",
+      "start_idx": 7353,
+      "end_idx": 15999,
+      "n": 8647,
+      "min_c": -17.9,
+      "max_c": -1.0,
+      "mean_c": -12.949797617670868,
+      "sd_c": 3.2684996736017626,
+      "in_user_band_pct": 0.0,
+      "above_user_band_pct": 100.0,
+      "below_user_band_pct": 0.0
+    },
+    "split_index": 7353
+  },
+  "quality": {
+    "gaps": {
+      "interval_seconds_counts": {
+        "600": 15999
+      },
+      "expected_interval_seconds": 600,
+      "gap_count": 0,
+      "gaps": [],
+      "missing_readings_total": 0
+    },
+    "unique_values": 231,
+    "quantisation_step_c": 0.09999999999999787,
+    "monotonic_timestamps": true,
+    "duplicate_timestamps": 0
+  }
+}

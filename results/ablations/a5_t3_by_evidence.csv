@@ -1,0 +1,9 @@
+n_events,coverage,selective_accuracy,forced_macro_f1,ece,mean_confidence,baseline,evidence_profile
+186,0.0,,0.0,,,rf_evidence,device_only
+12,0.0,,0.0,,,rf_evidence,device_plus_custody
+5,0.0,,0.0,,,rf_evidence,device_plus_power
+153,1.0,0.9150326797385621,0.8462155569298427,0.044517752663281424,0.9161114548711563,rf_evidence,full
+186,0.8709677419354839,0.9938271604938271,0.9518614718614719,0.024724589195306623,0.9691025712985205,rf_selective_80,device_only
+12,0.6666666666666666,1.0,0.75,0.044292232743799564,0.9557077672562004,rf_selective_80,device_plus_custody
+5,0.0,,0.0,,,rf_selective_80,device_plus_power
+153,0.7058823529411765,1.0,0.8571428571428571,0.034273851664558985,0.965726148335441,rf_selective_80,full

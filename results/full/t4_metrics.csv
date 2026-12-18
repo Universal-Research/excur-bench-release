@@ -1,0 +1,7 @@
+baseline,n_pairs,link_precision,link_recall,link_f1,false_link_rate,orphan_recall,insufficient_rate,accuracy,cost_weighted_error
+always_insufficient,100,0.0,0.0,0.0,0.0,1.0,1.0,0.2,40.00000000000011
+exact_bl,100,0.6,0.5,0.5454545454545454,0.14285714285714285,0.0,0.0,0.35,155.0
+fuzzy_bl,100,0.5,1.0,0.6666666666666666,0.42857142857142855,0.0,0.0,0.4,330.0
+fuzzy_plus_second,100,1.0,1.0,1.0,0.0,1.0,0.6,0.6,8.000000000000004
+rule_second_identifier,100,1.0,0.5,0.6666666666666666,0.0,1.0,0.75,0.45,22.99999999999997
+two_key,100,1.0,0.5,0.6666666666666666,0.0,0.0,0.0,0.35,65.0

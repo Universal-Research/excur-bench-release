@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "EXCUR-Bench: A Provenance-Aware Benchmark for Cold-Chain Excursion Detection, Custody Segmentation and Abstention"
+message: "Anonymous DLI 2027 submission release."
+type: software
+authors:
+  - name: "EXCUR-Bench contributors"
+version: "0.1.0"
+date-released: 2026-12-10
+license: MIT
+repository-artifact: "Anonymized release accompanying the DLI 2027 submission"

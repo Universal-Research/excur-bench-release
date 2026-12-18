@@ -1,0 +1,5 @@
+band_id,band_type,low_c,high_c,source
+BAND-CONTRACTUAL,contractual,-21.5,-20.5,B/L setpoint -21.0 C +/- 0.5
+BAND-USER,user,-20.0,-18.0,User-provided operational band
+BAND-SHIFT-LOW,analysis,-21.0,-19.0,User band shifted -1 C
+BAND-SHIFT-HIGH,analysis,-19.0,-17.0,User band shifted +1 C

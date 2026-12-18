@@ -1,0 +1,518 @@
+{
+  "version": "0.2.0",
+  "generated_utc": "2026-12-06T19:02:03.936819+00:00",
+  "corpus": "corpus_v0.1",
+  "corpus_manifest_created_utc": "2026-12-06T16:21:35.564358Z",
+  "real_csv": "restricted real anchor (not redistributed)",
+  "real_sha256": "not published",
+  "n_real_readings": 16000,
+  "n_synth_series": 100,
+  "n_synth_readings": 1584557,
+  "marginal_full": {
+    "ks": 0.11530827815755446,
+    "wasserstein_c": 0.48110596680492734,
+    "real": {
+      "n": 16000,
+      "mean_c": -15.12493125,
+      "sd_c": 3.7528952918667233,
+      "q001": -20.3,
+      "q010": -20.1,
+      "q050": -19.8,
+      "q100": -19.3,
+      "q250": -17.9,
+      "q500": -16.0,
+      "q750": -13.0,
+      "q900": -10.6,
+      "q950": -7.6,
+      "q990": -3.2,
+      "q999": 1.6001000000000205
+    },
+    "synthetic": {
+      "n": 1584557,
+      "mean_c": -14.998877921925663,
+      "sd_c": 4.106932699212058,
+      "q001": -20.5,
+      "q010": -19.799999237060547,
+      "q050": -19.100000381469727,
+      "q100": -18.700000762939453,
+      "q250": -17.899999618530273,
+      "q500": -16.5,
+      "q750": -12.699999809265137,
+      "q900": -10.0,
+      "q950": -6.900000095367432,
+      "q990": -1.7999999523162842,
+      "q999": 12.699999809265137
+    }
+  },
+  "marginal_stable": {
+    "ks": 0.19957552947482365,
+    "wasserstein_c": 0.5569641344494083,
+    "stable_definition": {
+      "real": {
+        "source": "real_series_profile.json stable_segment",
+        "start_idx": 215,
+        "end_idx": 7352,
+        "n": 7138
+      },
+      "synthetic": {
+        "source": "series.csv stable_start_idx through stable_end_idx",
+        "note": "Per-series bounds exported by the generator, so the comparison does not depend on a threshold proxy.",
+        "n_total": 697033
+      }
+    },
+    "real": {
+      "n": 7138,
+      "mean_c": -17.91011487811712,
+      "sd_c": 1.5907929057261028
+    },
+    "synthetic": {
+      "n": 697033,
+      "mean_c": -17.958010310868175,
+      "sd_c": 0.9323841298762352
+    }
+  },
+  "quantiles": [
+    {
+      "quantile": "q001",
+      "real": -20.3,
+      "synthetic": -20.5,
+      "delta": -0.1999999999999993
+    },
+    {
+      "quantile": "q010",
+      "real": -20.1,
+      "synthetic": -19.799999237060547,
+      "delta": 0.30000076293945455
+    },
+    {
+      "quantile": "q050",
+      "real": -19.8,
+      "synthetic": -19.100000381469727,
+      "delta": 0.6999996185302741
+    },
+    {
+      "quantile": "q100",
+      "real": -19.3,
+      "synthetic": -18.700000762939453,
+      "delta": 0.5999992370605476
+    },
+    {
+      "quantile": "q250",
+      "real": -17.9,
+      "synthetic": -17.899999618530273,
+      "delta": 3.8146972514141453e-07
+    },
+    {
+      "quantile": "q500",
+      "real": -16.0,
+      "synthetic": -16.5,
+      "delta": -0.5
+    },
+    {
+      "quantile": "q750",
+      "real": -13.0,
+      "synthetic": -12.699999809265137,
+      "delta": 0.3000001907348633
+    },
+    {
+      "quantile": "q900",
+      "real": -10.6,
+      "synthetic": -10.0,
+      "delta": 0.5999999999999996
+    },
+    {
+      "quantile": "q950",
+      "real": -7.6,
+      "synthetic": -6.900000095367432,
+      "delta": 0.699999904632568
+    },
+    {
+      "quantile": "q990",
+      "real": -3.2,
+      "synthetic": -1.7999999523162842,
+      "delta": 1.400000047683716
+    },
+    {
+      "quantile": "q999",
+      "real": 1.6001000000000205,
+      "synthetic": 12.699999809265137,
+      "delta": 11.099899809265116
+    }
+  ],
+  "acf": [
+    {
+      "lag_readings": 1,
+      "lag_minutes": 10,
+      "real": 0.9069654987943141,
+      "synthetic_mean": 0.8809860241250184,
+      "synthetic_p05": 0.8544956188756303,
+      "synthetic_p95": 0.9022448102611433,
+      "delta": -0.025979474669295732
+    },
+    {
+      "lag_readings": 2,
+      "lag_minutes": 20,
+      "real": 0.721744944711728,
+      "synthetic_mean": 0.7104536641491889,
+      "synthetic_p05": 0.6605232657996805,
+      "synthetic_p95": 0.7526885179027049,
+      "delta": -0.011291280562539141
+    },
+    {
+      "lag_readings": 3,
+      "lag_minutes": 30,
+      "real": 0.47624868608368265,
+      "synthetic_mean": 0.5260960311397155,
+      "synthetic_p05": 0.4535614160284184,
+      "synthetic_p95": 0.5880138186375512,
+      "delta": 0.04984734505603283
+    },
+    {
+      "lag_readings": 4,
+      "lag_minutes": 40,
+      "real": 0.24691332568858573,
+      "synthetic_mean": 0.3664213587473625,
+      "synthetic_p05": 0.2784360705057987,
+      "synthetic_p95": 0.4495489851382341,
+      "delta": 0.11950803305877675
+    },
+    {
+      "lag_readings": 6,
+      "lag_minutes": 60,
+      "real": 0.013114009890994207,
+      "synthetic_mean": 0.21415657715465297,
+      "synthetic_p05": 0.12131494081070962,
+      "synthetic_p95": 0.31050572048914404,
+      "delta": 0.20104256726365877
+    },
+    {
+      "lag_readings": 12,
+      "lag_minutes": 120,
+      "real": 0.3433057895057697,
+      "synthetic_mean": 0.24791350571468607,
+      "synthetic_p05": 0.12471247564915709,
+      "synthetic_p95": 0.3442036985107033,
+      "delta": -0.09539228379108361
+    },
+    {
+      "lag_readings": 36,
+      "lag_minutes": 360,
+      "real": 0.08437361742240315,
+      "synthetic_mean": 0.22577249535818683,
+      "synthetic_p05": 0.08890380627149336,
+      "synthetic_p95": 0.37605553411721254,
+      "delta": 0.14139887793578368
+    },
+    {
+      "lag_readings": 144,
+      "lag_minutes": 1440,
+      "real": 0.11966668923217805,
+      "synthetic_mean": 0.17218531529480058,
+      "synthetic_p05": 0.029574471048416918,
+      "synthetic_p95": 0.2943960612740377,
+      "delta": 0.05251862606262253
+    }
+  ],
+  "runs": {
+    "real": {
+      "outside_runs": 543,
+      "outside_runs_per_30d": 146.60999999999999,
+      "median_outside_run": 6.0,
+      "outside_run_survival": {
+        "ge6": 0.6261510128913443,
+        "ge36": 0.009208103130755065,
+        "ge144": 0.003683241252302026
+      }
+    },
+    "synthetic": {
+      "mean": 156.6138512723822,
+      "p05": 141.30534532918364,
+      "p50": 155.4411376554234,
+      "p95": 174.19640584224203,
+      "min": 131.03343465045592,
+      "max": 182.0328908262334
+    },
+    "synthetic_median_run": {
+      "mean": 5.115,
+      "p05": 4.0,
+      "p50": 5.0,
+      "p95": 6.0,
+      "min": 4.0,
+      "max": 6.0
+    },
+    "synthetic_survival": {
+      "ge6": {
+        "mean": 0.4614417178869623,
+        "p05": 0.37336154183980275,
+        "p50": 0.4669107587736352,
+        "p95": 0.5363412778975567,
+        "min": 0.34967320261437906,
+        "max": 0.5781512605042017
+      },
+      "ge36": {
+        "mean": 0.030633945902693697,
+        "p05": 0.014434782608695653,
+        "p50": 0.030147858165465703,
+        "p95": 0.048153214774281805,
+        "min": 0.010852713178294573,
+        "max": 0.05190311418685121
+      },
+      "ge144": {
+        "mean": 0.006374361718937143,
+        "p05": 0.00328760162601626,
+        "p50": 0.006119519425807458,
+        "p95": 0.010044593088071348,
+        "min": 0.0016750418760469012,
+        "max": 0.011986301369863013
+      }
+    }
+  },
+  "daily_range": {
+    "real_median_c": 4.5,
+    "real_p95_c": 7.75,
+    "synthetic_median_c": {
+      "mean": 3.7505000473558905,
+      "p05": 3.6999988555908203,
+      "p50": 3.75,
+      "p95": 3.802501082420349,
+      "min": 3.6000003814697266,
+      "max": 3.90000057220459
+    },
+    "synthetic_p95_c": {
+      "mean": 6.559650029957291,
+      "p05": 5.033249263763425,
+      "p50": 6.704999637603758,
+      "p95": 8.203000264167786,
+      "min": 4.730000591278076,
+      "max": 9.049999237060547
+    }
+  },
+  "pull_down": {
+    "real_hours": 15.5,
+    "synthetic_hours": {
+      "mean": 23.27166666666666,
+      "p05": 15.808333333333334,
+      "p50": 23.333333333333332,
+      "p95": 30.841666666666665,
+      "min": 14.166666666666666,
+      "max": 32.166666666666664
+    }
+  },
+  "tail": {
+    "real": {
+      "start_idx": 7353,
+      "duration_days": 60.048611111111114,
+      "start_c": -17.9,
+      "end_c": -3.1,
+      "sd_c": 3.2684996736017626,
+      "slope_c_per_day": 0.16149270564440502
+    },
+    "synthetic": {
+      "n_with_tail": 100,
+      "duration_days": {
+        "mean": 60.086736111111115,
+        "p05": 53.687152777777776,
+        "p50": 60.06944444444444,
+        "p95": 66.07777777777778,
+        "min": 52.63194444444444,
+        "max": 67.00694444444444
+      },
+      "start_c": {
+        "mean": -17.97100001335144,
+        "p05": -19.299999237060547,
+        "p50": -18.0,
+        "p95": -16.5,
+        "min": -20.399999618530273,
+        "max": -15.699999809265137
+      },
+      "end_c": {
+        "mean": -1.094999996498227,
+        "p05": -2.604999911785126,
+        "p50": -1.1500000357627869,
+        "p95": 0.6000000238418579,
+        "min": -3.5,
+        "max": 1.899999976158142
+      },
+      "sd_c": {
+        "mean": 3.7520890939585443,
+        "p05": 3.4039258381073867,
+        "p50": 3.7651489020934,
+        "p95": 4.118414997750499,
+        "min": 3.2256636793899993,
+        "max": 4.244414552243864
+      },
+      "slope_c_per_day": {
+        "mean": 0.19831951267050638,
+        "p05": 0.1701239294286272,
+        "p50": 0.19760385141905767,
+        "p95": 0.23235450971539948,
+        "min": 0.15155229305595153,
+        "max": 0.2459093762806731
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "KS statistic, full series",
+      "real": NaN,
+      "synthetic": 0.11530827815755446,
+      "distance": 0.11530827815755446,
+      "pass": false,
+      "note": "Two-sample KS; with 6M synthetic readings the p-value is not informative, so only the distance is used."
+    },
+    {
+      "check": "Wasserstein distance, full series (C)",
+      "real": NaN,
+      "synthetic": 0.48110596680492734,
+      "distance": 0.48110596680492734,
+      "pass": true,
+      "note": "Target <= 0.5 C."
+    },
+    {
+      "check": "KS statistic, stable segment",
+      "real": NaN,
+      "synthetic": 0.19957552947482365,
+      "distance": 0.19957552947482365,
+      "pass": false,
+      "note": "Stable segment uses the same rule for real and synthetic: first to last reading <= -18 C."
+    },
+    {
+      "check": "Wasserstein distance, stable segment (C)",
+      "real": NaN,
+      "synthetic": 0.5569641344494083,
+      "distance": 0.5569641344494083,
+      "pass": false,
+      "note": "Target <= 0.5 C."
+    },
+    {
+      "check": "Stable mean (C)",
+      "real": -17.91011487811712,
+      "synthetic": -17.958449798232927,
+      "distance": -0.04833492011580631,
+      "pass": true,
+      "note": "Target +/-0.25 C."
+    },
+    {
+      "check": "Stable SD (C)",
+      "real": 1.5907929057261028,
+      "synthetic": 0.9213486913810267,
+      "distance": -0.42082423924282863,
+      "pass": false,
+      "note": "Target ratio (synthetic / real) 0.80-1.25; distance is the ratio minus 1."
+    },
+    {
+      "check": "Stable ACF, lag 1 readings (10 min)",
+      "real": 0.9069654987943141,
+      "synthetic": 0.8809860241250184,
+      "distance": -0.025979474669295732,
+      "pass": true,
+      "note": "Target +/-0.10. A failure is reported as a texture mismatch, not tuned away."
+    },
+    {
+      "check": "Stable ACF, lag 2 readings (20 min)",
+      "real": 0.721744944711728,
+      "synthetic": 0.7104536641491889,
+      "distance": -0.011291280562539141,
+      "pass": true,
+      "note": "Target +/-0.20. A failure is reported as a texture mismatch, not tuned away."
+    },
+    {
+      "check": "Stable ACF, lag 3 readings (30 min)",
+      "real": 0.47624868608368265,
+      "synthetic": 0.5260960311397155,
+      "distance": 0.04984734505603283,
+      "pass": true,
+      "note": "Target +/-0.20. A failure is reported as a texture mismatch, not tuned away."
+    },
+    {
+      "check": "Stable ACF, lag 4 readings (40 min)",
+      "real": 0.24691332568858573,
+      "synthetic": 0.3664213587473625,
+      "distance": 0.11950803305877675,
+      "pass": true,
+      "note": "Target +/-0.20. A failure is reported as a texture mismatch, not tuned away."
+    },
+    {
+      "check": "Stable ACF, lag 6 readings (60 min)",
+      "real": 0.013114009890994207,
+      "synthetic": 0.21415657715465297,
+      "distance": 0.20104256726365877,
+      "pass": false,
+      "note": "Target +/-0.20. A failure is reported as a texture mismatch, not tuned away."
+    },
+    {
+      "check": "Stable ACF, lag 12 readings (120 min)",
+      "real": 0.3433057895057697,
+      "synthetic": 0.24791350571468607,
+      "distance": -0.09539228379108361,
+      "pass": true,
+      "note": "Target +/-0.15. A failure is reported as a texture mismatch, not tuned away."
+    },
+    {
+      "check": "Stable ACF, lag 36 readings (360 min)",
+      "real": 0.08437361742240315,
+      "synthetic": 0.22577249535818683,
+      "distance": 0.14139887793578368,
+      "pass": true,
+      "note": "Target +/-0.20. A failure is reported as a texture mismatch, not tuned away."
+    },
+    {
+      "check": "Stable ACF, lag 144 readings (1440 min)",
+      "real": 0.11966668923217805,
+      "synthetic": 0.17218531529480058,
+      "distance": 0.05251862606262253,
+      "pass": true,
+      "note": "Target +/-0.20. A failure is reported as a texture mismatch, not tuned away."
+    },
+    {
+      "check": "Outside-band runs per 30 days",
+      "real": 146.60999999999999,
+      "synthetic": 156.6138512723822,
+      "distance": 10.003851272382207,
+      "pass": true,
+      "note": "Target +/-20%."
+    },
+    {
+      "check": "Median outside-band run (readings)",
+      "real": 6.0,
+      "synthetic": 5.115,
+      "distance": -0.8849999999999998,
+      "pass": true,
+      "note": "Target +/-3 readings."
+    },
+    {
+      "check": "Median within-day range (C)",
+      "real": 4.5,
+      "synthetic": 3.7505000473558905,
+      "distance": -0.7494999526441095,
+      "pass": true,
+      "note": "Target +/-1.0 C."
+    },
+    {
+      "check": "Warm-tail duration (days)",
+      "real": 60.048611111111114,
+      "synthetic": 60.086736111111115,
+      "distance": 0.03812500000000085,
+      "pass": true,
+      "note": "Target +/-20%."
+    },
+    {
+      "check": "Warm-tail final reading (C)",
+      "real": -3.1,
+      "synthetic": -1.094999996498227,
+      "distance": 2.005000003501773,
+      "pass": true,
+      "note": "Target +/-3.0 C."
+    },
+    {
+      "check": "Pull-down duration (h)",
+      "real": 15.5,
+      "synthetic": 23.27166666666666,
+      "distance": 0.5013978494623652,
+      "pass": true,
+      "note": "Target within a factor of 2; distance is the ratio minus 1. Real pull-down is short, so this is a loose check."
+    }
+  ],
+  "checks_passed": 15,
+  "checks_total": 20
+}

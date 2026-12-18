@@ -1,0 +1,139 @@
+{
+  "available": true,
+  "real_profile": "restricted real anchor (not redistributed)",
+  "real_profile_sha256": "not published",
+  "n_real_like_series": 100,
+  "calibration": {
+    "mean_c": -15.12493125,
+    "sd_c": 3.7528952918667233,
+    "pct_in_user_band": 23.09375,
+    "pct_above_user_band": 75.89375,
+    "pct_below_user_band": 1.0125,
+    "outside_band_runs_per_30d": 146.6191636977311,
+    "acf_stable": {
+      "1": 0.9069654987316353,
+      "2": 0.7217449446004627,
+      "3": 0.4762486859379261,
+      "4": 0.24691332547623093,
+      "6": 0.013114009573814745,
+      "12": 0.34330578756397306,
+      "36": 0.08437391123692325,
+      "144": 0.1196676520082543
+    }
+  },
+  "synthetic": {
+    "mean_c": -14.998877919822386,
+    "sd_c": 4.106932698936896,
+    "quantiles": {
+      "q05": -19.1,
+      "q25": -17.9,
+      "q50": -16.5,
+      "q75": -12.7,
+      "q95": -6.9
+    },
+    "pct_in_user_band": 23.959567248133073,
+    "pct_above_user_band": 75.55057975194329,
+    "pct_below_user_band": 0.48985299992363796,
+    "outside_band_runs_per_30d": 156.6138512723822,
+    "acf_stable": {
+      "1": 0.8809860206789155,
+      "6": 0.21415663273790758,
+      "36": 0.22577397121458412,
+      "144": 0.1722005431860126
+    },
+    "quantisation_step_c": 0.09999999999999787
+  },
+  "checks": [
+    {
+      "check": "mean_c",
+      "target": -15.12493125,
+      "achieved": -14.998877919822386,
+      "distance": 0.1260533301776139,
+      "pass": true,
+      "note": "Report only; corpus is stratified, so exact match is not required."
+    },
+    {
+      "check": "sd_c",
+      "target": 3.7528952918667233,
+      "achieved": 4.106932698936896,
+      "distance": 0.35403740707017306,
+      "pass": true,
+      "note": "Report only; tolerance is a sanity band."
+    },
+    {
+      "check": "pct_in_user_band",
+      "target": 23.09375,
+      "achieved": 23.959567248133073,
+      "distance": 0.865817248133073,
+      "pass": true,
+      "note": "Target +/-5 percentage points."
+    },
+    {
+      "check": "pct_above_user_band",
+      "target": 75.89375,
+      "achieved": 75.55057975194329,
+      "distance": -0.34317024805670826,
+      "pass": true,
+      "note": "Target +/-5 percentage points."
+    },
+    {
+      "check": "pct_below_user_band",
+      "target": 1.0125,
+      "achieved": 0.48985299992363796,
+      "distance": -0.522647000076362,
+      "pass": true,
+      "note": "Target +/-5 percentage points."
+    },
+    {
+      "check": "outside_band_runs_per_30d",
+      "target": 146.6191636977311,
+      "achieved": 156.6138512723822,
+      "distance": 9.994687574651095,
+      "pass": true,
+      "note": "Target +/-20%."
+    },
+    {
+      "check": "acf_stable_lag_1",
+      "target": 0.9069654987316353,
+      "achieved": 0.8809860206789155,
+      "distance": -0.02597947805271983,
+      "pass": true,
+      "note": "AR(2)+cycle approximation; failures are reported, not hidden."
+    },
+    {
+      "check": "acf_stable_lag_6",
+      "target": 0.013114009573814745,
+      "achieved": 0.21415663273790758,
+      "distance": 0.20104262316409283,
+      "pass": false,
+      "note": "AR(2)+cycle approximation; failures are reported, not hidden."
+    },
+    {
+      "check": "acf_stable_lag_36",
+      "target": 0.08437391123692325,
+      "achieved": 0.22577397121458412,
+      "distance": 0.14140005997766086,
+      "pass": false,
+      "note": "AR(2)+cycle approximation; failures are reported, not hidden."
+    },
+    {
+      "check": "acf_stable_lag_144",
+      "target": 0.1196676520082543,
+      "achieved": 0.1722005431860126,
+      "distance": 0.052532891177758306,
+      "pass": false,
+      "note": "AR(2)+cycle approximation; failures are reported, not hidden."
+    },
+    {
+      "check": "quantisation_step_c",
+      "target": 0.1,
+      "achieved": 0.09999999999999787,
+      "distance": 0.0,
+      "pass": true,
+      "note": "Exact 0.1 C grid by construction."
+    }
+  ],
+  "checks_passed": 8,
+  "checks_total": 11,
+  "ks_note": "KS/Wasserstein against the raw real readings are computed only when the real CSV is supplied to the calibration script; this card uses summary targets."
+}

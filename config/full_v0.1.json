@@ -1,0 +1,79 @@
+{
+  "name": "full_v0.1",
+  "master_seed": 20261206,
+  "config": {
+    "name": "full_v0.1",
+    "master_seed": 20261206,
+    "suite_a": {
+      "setpoints": [
+        -25.0,
+        -22.0,
+        -21.0,
+        -20.0,
+        -18.0,
+        -15.0
+      ],
+      "custody": [
+        "cold_store_only",
+        "sea_dominant",
+        "port_heavy",
+        "inland_heavy",
+        "multi_leg"
+      ],
+      "noise_levels": [
+        0.6,
+        1.2
+      ],
+      "replicates": 10
+    },
+    "suite_b": {
+      "faults": [
+        "door_opening",
+        "defrost_cycle",
+        "power_loss",
+        "sensor_drift",
+        "calibration_offset",
+        "logger_removal",
+        "seal_failure"
+      ],
+      "severities": [
+        "very_mild",
+        "mild",
+        "moderate",
+        "severe",
+        "extreme"
+      ],
+      "evidence": [
+        "device_only",
+        "full"
+      ],
+      "replicates": 8
+    },
+    "suite_c": {
+      "families": [
+        "door_vs_defrost",
+        "drift_vs_warming",
+        "power_vs_removal",
+        "offset_vs_phase"
+      ],
+      "evidence": [
+        "device_only",
+        "device_plus_custody",
+        "device_plus_power",
+        "full"
+      ],
+      "replicates": 10
+    },
+    "real_like": {
+      "n": 100
+    },
+    "link_cases": {
+      "linked": 30,
+      "orphan": 30,
+      "no_link": 20,
+      "insufficient": 20
+    }
+  },
+  "config_hash": "d764a3ddb708714d7a6fb59cb53af3df1f03eb76a245371e05017197f6364ea4",
+  "generator_version": "0.1.0"
+}
