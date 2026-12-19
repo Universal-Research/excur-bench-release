@@ -1,4 +1,4 @@
-# EXCUR-Bench evaluation results v0.1.0
+# EXCUR-Bench evaluation results v0.1.1
 
 **Corpus:** `corpus_v0.1`  
 **Series:** 1420  
@@ -9,25 +9,25 @@
 
 | Band | Baseline | Point macro F1 | Outside F1 | Event F1 | False alarms / 30d |
 |---|---|---:|---:|---:|---:|
-| BAND-CONTRACTUAL | threshold | 0.960 | 0.985 | 0.905 | 21.35 |
-| BAND-CONTRACTUAL | median5 | 0.926 | 0.973 | 0.730 | 5.72 |
-| BAND-CONTRACTUAL | hysteresis | 0.938 | 0.978 | 0.868 | 6.86 |
-| BAND-CONTRACTUAL | runlength | 0.933 | 0.975 | 0.801 | 6.75 |
+| BAND-CONTRACTUAL | threshold | 0.960 | 0.985 | 0.905 | 21.37 |
+| BAND-CONTRACTUAL | median5 | 0.926 | 0.973 | 0.729 | 5.78 |
+| BAND-CONTRACTUAL | hysteresis | 0.938 | 0.978 | 0.868 | 6.89 |
+| BAND-CONTRACTUAL | runlength | 0.933 | 0.975 | 0.801 | 6.77 |
 | BAND-CONTRACTUAL | binseg | 0.690 | 0.884 | 0.007 | 1.92 |
-| BAND-USER | threshold | 0.974 | 0.984 | 0.902 | 21.81 |
-| BAND-USER | median5 | 0.955 | 0.973 | 0.727 | 5.95 |
-| BAND-USER | hysteresis | 0.962 | 0.977 | 0.867 | 5.88 |
-| BAND-USER | runlength | 0.961 | 0.975 | 0.826 | 9.27 |
+| BAND-USER | threshold | 0.974 | 0.984 | 0.902 | 21.83 |
+| BAND-USER | median5 | 0.955 | 0.973 | 0.727 | 5.99 |
+| BAND-USER | hysteresis | 0.962 | 0.977 | 0.866 | 5.90 |
+| BAND-USER | runlength | 0.961 | 0.975 | 0.825 | 9.28 |
 | BAND-USER | binseg | 0.763 | 0.869 | 0.006 | 1.88 |
-| BAND-SHIFT-LOW | threshold | 0.974 | 0.983 | 0.902 | 20.88 |
-| BAND-SHIFT-LOW | median5 | 0.952 | 0.969 | 0.716 | 5.34 |
-| BAND-SHIFT-LOW | hysteresis | 0.961 | 0.975 | 0.862 | 6.62 |
-| BAND-SHIFT-LOW | runlength | 0.956 | 0.971 | 0.789 | 7.18 |
+| BAND-SHIFT-LOW | threshold | 0.974 | 0.983 | 0.902 | 20.90 |
+| BAND-SHIFT-LOW | median5 | 0.952 | 0.969 | 0.715 | 5.38 |
+| BAND-SHIFT-LOW | hysteresis | 0.961 | 0.975 | 0.862 | 6.64 |
+| BAND-SHIFT-LOW | runlength | 0.956 | 0.971 | 0.789 | 7.20 |
 | BAND-SHIFT-LOW | binseg | 0.776 | 0.852 | 0.008 | 1.54 |
 | BAND-SHIFT-HIGH | threshold | 0.979 | 0.989 | 0.895 | 16.38 |
-| BAND-SHIFT-HIGH | median5 | 0.962 | 0.980 | 0.692 | 4.14 |
+| BAND-SHIFT-HIGH | median5 | 0.962 | 0.980 | 0.692 | 4.15 |
 | BAND-SHIFT-HIGH | hysteresis | 0.969 | 0.984 | 0.855 | 4.51 |
-| BAND-SHIFT-HIGH | runlength | 0.967 | 0.983 | 0.802 | 7.03 |
+| BAND-SHIFT-HIGH | runlength | 0.967 | 0.983 | 0.802 | 7.04 |
 | BAND-SHIFT-HIGH | binseg | 0.844 | 0.921 | 0.008 | 1.29 |
 
 ## T2 — custody-phase segmentation

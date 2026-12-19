@@ -46,7 +46,7 @@ DEFAULT_EVAL = DLI_DIR / "eval_v0.1" / "full"
 DEFAULT_OUT = DLI_DIR / "eval_v0.1" / "ablations"
 EVAL_PATH = CODE_DIR / "eval_v0.1.py"
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 BAND_USER = {"band_id": "BAND-USER", "low_c": -20.0, "high_c": -18.0}
 
 
@@ -292,7 +292,8 @@ def run_a2(corpus: ev.Corpus, out_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame
     for factor, label in [(1, 10), (2, 20), (3, 30)]:
         def transform(sid: str, g: pd.DataFrame, k: int = factor) -> pd.DataFrame:
             return g.iloc[::k].reset_index(drop=True)
-        df = evaluate_t1_series(corpus, base, bands, baselines, transform=transform)
+        df = evaluate_t1_series(corpus, base, bands, baselines,
+                                transform=transform, time_iou=True)
         df["condition"] = f"{label} min"
         df["target_interval_min"] = label
         all_rows.append(df)
@@ -694,7 +695,7 @@ def run_a7a(corpus: ev.Corpus, out_dir: Path) -> tuple[pd.DataFrame, pd.DataFram
     test_ids = corpus.series.loc[corpus.series["split"] == "test", "series_id"].tolist()
     rows = evaluate_t1_series(
         corpus, [str(x) for x in test_ids], [BAND_USER],
-        ["threshold", "median5", "hysteresis"],
+        ["threshold", "median5", "hysteresis"], time_iou=True,
     )
     rows.to_csv(out_dir / "a7_t1_test_series.csv", index=False)
     unique = rows.drop_duplicates("series_id")[["series_id", "duration_days"]].copy()
@@ -841,9 +842,9 @@ def write_report(out_dir: Path, sections: list[str]) -> None:
         "**Status:** internal appendix analysis; not a field evaluation.",
         "",
         "All conditions are controlled transformations of the generated corpus.",
-        "T1 event matching uses temporal IoU for missingness conditions and row",
-        "IoU for the uniform downsampling condition. T1 point scores are mean",
-        "per-series macro F1, not a pooled confusion matrix.",
+        "T1 event matching uses temporal IoU throughout; under uniform",
+        "downsampling the row and temporal definitions coincide. T1 point scores",
+        "are mean per-series macro F1, not a pooled confusion matrix.",
         "",
     ]
     lines.extend(KEY_OBSERVATIONS)

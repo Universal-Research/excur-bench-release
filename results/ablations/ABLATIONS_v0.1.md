@@ -1,13 +1,13 @@
 # EXCUR-Bench ablations v0.1
 
-**Generated:** 2026-12-10 00:03 UTC  
+**Generated:** 2026-12-19 02:19 UTC  
 **Corpus:** `corpus_v0.1` (synthetic only)  
 **Status:** internal appendix analysis; not a field evaluation.
 
 All conditions are controlled transformations of the generated corpus.
-T1 event matching uses temporal IoU for missingness conditions and row
-IoU for the uniform downsampling condition. T1 point scores are mean
-per-series macro F1, not a pooled confusion matrix.
+T1 event matching uses temporal IoU throughout; under uniform
+downsampling the row and temporal definitions coincide. T1 point scores
+are mean per-series macro F1, not a pooled confusion matrix.
 
 ## Key observations
 
@@ -24,22 +24,22 @@ per-series macro F1, not a pooled confusion matrix.
 
 | band_id | baseline | event_f1 | false_alarms_per_30d |
 |---|---|---|---|
-| BAND-CONTRACTUAL | threshold | 0.905 | 21.346 |
-| BAND-SHIFT-HIGH | threshold | 0.895 | 16.382 |
-| BAND-SHIFT-LOW | threshold | 0.902 | 20.882 |
-| BAND-USER | threshold | 0.902 | 21.815 |
-| BAND-CONTRACTUAL | hysteresis | 0.868 | 6.857 |
-| BAND-SHIFT-HIGH | hysteresis | 0.855 | 4.505 |
-| BAND-SHIFT-LOW | hysteresis | 0.862 | 6.617 |
-| BAND-USER | hysteresis | 0.867 | 5.876 |
-| BAND-CONTRACTUAL | runlength | 0.801 | 6.747 |
-| BAND-SHIFT-HIGH | runlength | 0.802 | 7.035 |
-| BAND-SHIFT-LOW | runlength | 0.789 | 7.183 |
-| BAND-USER | runlength | 0.826 | 9.269 |
-| BAND-CONTRACTUAL | median5 | 0.730 | 5.724 |
-| BAND-SHIFT-HIGH | median5 | 0.692 | 4.139 |
-| BAND-SHIFT-LOW | median5 | 0.716 | 5.341 |
-| BAND-USER | median5 | 0.727 | 5.951 |
+| BAND-CONTRACTUAL | threshold | 0.905 | 21.371 |
+| BAND-SHIFT-HIGH | threshold | 0.895 | 16.384 |
+| BAND-SHIFT-LOW | threshold | 0.902 | 20.903 |
+| BAND-USER | threshold | 0.902 | 21.831 |
+| BAND-CONTRACTUAL | hysteresis | 0.868 | 6.888 |
+| BAND-SHIFT-HIGH | hysteresis | 0.855 | 4.510 |
+| BAND-SHIFT-LOW | hysteresis | 0.862 | 6.640 |
+| BAND-USER | hysteresis | 0.866 | 5.902 |
+| BAND-CONTRACTUAL | runlength | 0.801 | 6.766 |
+| BAND-SHIFT-HIGH | runlength | 0.802 | 7.037 |
+| BAND-SHIFT-LOW | runlength | 0.789 | 7.197 |
+| BAND-USER | runlength | 0.825 | 9.283 |
+| BAND-CONTRACTUAL | median5 | 0.729 | 5.780 |
+| BAND-SHIFT-HIGH | median5 | 0.692 | 4.146 |
+| BAND-SHIFT-LOW | median5 | 0.715 | 5.378 |
+| BAND-USER | median5 | 0.727 | 5.990 |
 
 See `a1_band_sensitivity.csv` and `a1_band_spread.csv`.
 
@@ -137,9 +137,9 @@ See `a6_t4_threshold.csv`, `a6_t4_cost.csv`, `a6_t4_by_status.csv`.
 | -22.0 | hysteresis | 0.868 | 2.228 |
 | -22.0 | median5 | 0.661 | 4.938 |
 | -22.0 | threshold | 0.894 | 16.262 |
-| -21.0 | hysteresis | 0.870 | 6.707 |
-| -21.0 | median5 | 0.744 | 6.721 |
-| -21.0 | threshold | 0.902 | 26.780 |
+| -21.0 | hysteresis | 0.869 | 6.761 |
+| -21.0 | median5 | 0.744 | 6.741 |
+| -21.0 | threshold | 0.901 | 26.814 |
 | -20.0 | hysteresis | 0.858 | 11.954 |
 | -20.0 | median5 | 0.686 | 8.530 |
 | -20.0 | threshold | 0.903 | 29.362 |

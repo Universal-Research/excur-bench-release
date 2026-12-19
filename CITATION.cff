@@ -4,7 +4,7 @@ message: "Anonymous DLI 2027 submission release."
 type: software
 authors:
   - name: "EXCUR-Bench contributors"
-version: "0.1.0"
-date-released: 2026-12-10
+version: "0.1.1"
+date-released: 2026-12-19
 license: MIT
 repository-artifact: "Anonymized release accompanying the DLI 2027 submission"

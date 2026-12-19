@@ -35,7 +35,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import confusion_matrix, f1_score
 from sklearn.preprocessing import LabelEncoder
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 WORKSPACE = Path(__file__).resolve().parents[1]
 DEFAULT_CORPUS = WORKSPACE / "corpus_v0.1_sample"
 DEFAULT_OUT = WORKSPACE / "eval_v0.1"
@@ -158,6 +158,74 @@ def match_runs(
                 continue
             union = max(t_end, p_end) - min(t_start, p_start) + 1
             iou = inter / union
+            if iou >= min_iou:
+                candidates.append((iou, ti, j))
+    candidates.sort(reverse=True)
+    used_t, used_p = set(), set()
+    matched = []
+    for iou, ti, pi in candidates:
+        if ti in used_t or pi in used_p:
+            continue
+        used_t.add(ti)
+        used_p.add(pi)
+        matched.append((ti, pi, iou))
+    tp = len(matched)
+    fp = len(pred_runs) - tp
+    fn = len(true_runs) - tp
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "precision": safe_div(tp, tp + fp),
+        "recall": safe_div(tp, tp + fn),
+        "f1": safe_div(2 * tp, 2 * tp + fp + fn),
+        "matched": matched,
+    }
+
+
+def match_runs_time(
+    true_runs: list[tuple[int, int, str]],
+    pred_runs: list[tuple[int, int, str]],
+    times: np.ndarray,
+    min_iou: float = 0.5,
+) -> dict:
+    """Greedy one-to-one matching by temporal IoU, same direction only.
+
+    Missingness makes the observed rows irregular, so row-index IoU would
+    understate event duration. A run is the half-open interval
+    [start_time, end_time + one observed cadence). Runs are disjoint and
+    sorted, so only predicted runs that overlap a true run can reach
+    IoU >= 0.5; binary search avoids the full quadratic scan.
+    """
+    if not true_runs or not pred_runs:
+        return {
+            "tp": 0, "fp": len(pred_runs), "fn": len(true_runs),
+            "precision": 0.0, "recall": 0.0, "f1": 0.0, "matched": [],
+        }
+    times = np.asarray(times, dtype=float)
+    diffs = np.diff(times) if len(times) > 1 else np.array([])
+    positive = diffs[diffs > 0]
+    dt = float(np.median(positive)) if len(positive) else 1.0
+    dt = max(dt, 1e-9)
+    true_int = [(float(times[s]), float(times[e]) + dt, lab)
+                for s, e, lab in true_runs]
+    pred_int = [(float(times[s]), float(times[e]) + dt, lab)
+                for s, e, lab in pred_runs]
+    pred_starts = np.fromiter((p[0] for p in pred_int), dtype=float)
+    pred_ends = np.fromiter((p[1] for p in pred_int), dtype=float)
+    candidates = []
+    for ti, (t_start, t_end, t_label) in enumerate(true_int):
+        j0 = int(np.searchsorted(pred_ends, t_start, side="left"))
+        j1 = int(np.searchsorted(pred_starts, t_end, side="right"))
+        for j in range(j0, j1):
+            p_start, p_end, p_label = pred_int[j]
+            if p_label != t_label:
+                continue
+            inter = min(t_end, p_end) - max(t_start, p_start)
+            if inter <= 0:
+                continue
+            union = max(t_end, p_end) - min(t_start, p_start)
+            iou = inter / union if union > 0 else 0.0
             if iou >= min_iou:
                 candidates.append((iou, ti, j))
     candidates.sort(reverse=True)
@@ -545,6 +613,8 @@ def evaluate_t1(corpus: Corpus) -> tuple[pd.DataFrame, dict]:
         vals = g["temp_c"].to_numpy(dtype=float)
         latent = g["latent_temp_c"].to_numpy(dtype=float) \
             if "latent_temp_c" in g.columns else vals
+        times = g["timestamp_rel_min"].to_numpy(dtype=float) \
+            if "timestamp_rel_min" in g.columns else np.arange(len(g), dtype=float)
         n = len(vals)
         binseg_parts = t1_binseg_segments(vals)
         srow = corpus.series_row(str(sid))
@@ -578,13 +648,13 @@ def evaluate_t1(corpus: Corpus) -> tuple[pd.DataFrame, dict]:
                 st["days"] += days
 
                 pred_runs = runs_from_states(pred_state)
-                m = match_runs(true_runs, pred_runs, min_iou=0.5)
+                m = match_runs_time(true_runs, pred_runs, times, min_iou=0.5)
                 st["event_tp"] += m["tp"]
                 st["event_fp"] += m["fp"]
                 st["event_fn"] += m["fn"]
                 for ti, pi, _ in m["matched"]:
                     st["ttd"].append(
-                        (pred_runs[pi][0] - true_runs[ti][0]) * interval
+                        float(times[pred_runs[pi][0]] - times[true_runs[ti][0]])
                     )
 
     rows = []
@@ -624,7 +694,10 @@ def evaluate_t1(corpus: Corpus) -> tuple[pd.DataFrame, dict]:
                  "change-point smoother, not as a supervised model."),
         "metric_note": ("Macro F1 and outside F1 are computed from a 3x3 "
                         "confusion matrix accumulated over all readings; no "
-                        "per-reading prediction arrays are retained."),
+                        "per-reading prediction arrays are retained. Event "
+                        "matching uses temporal IoU >= 0.5 on the observed "
+                        "timestamp axis, with each run half-open at one "
+                        "observed cadence."),
     }
     return pd.DataFrame(rows), detail
 

@@ -1,8 +1,9 @@
 {
   "paper": "EXCUR-Bench DLI 2027 submission",
-  "version": "0.3",
-  "date": "2026-12-10",
-  "pdf_sha256": "9416c5b46695ff15f9d96397aab613fbc74946ff9ac8cfc2c2ab01bd6e3aa643",
+  "version": "0.4",
+  "date": "2026-12-19",
+  "release": "0.1.1",
+  "pdf_sha256": "47e2b84864309b495fa5a17ccc3348d0fab07548a789117bc895fa0a7bd19598",
   "pdf_pages": 11,
   "body_pages": 7,
   "abstract_words": 199

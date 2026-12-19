@@ -1,4 +1,4 @@
-# Datasheet — EXCUR-Bench v0.1
+# Datasheet — EXCUR-Bench v0.1.1 (corpus v0.1)
 
 ## Motivation
 
@@ -13,7 +13,8 @@ record linkage.
 - 1,420 synthetic temperature series; 6,263,693 readings.
 - 8,180 custody-phase rows; 2,454 event rows; 100 synthetic link pairs.
 - Suites: A (clean regimes, 600), B (fault matrix, 560), C (ambiguity, 160),
-  R (real-like calibration analogue, 100); L (link pairs, 100).
+  R (real-like calibration analogue, 100); plus 100 synthetic link pairs in
+  `links.csv`.
 - Splits: 994 train / 213 validation / 213 test.
 - One restricted real anchor (16,000 readings) is described by aggregate
   statistics only and is not included.

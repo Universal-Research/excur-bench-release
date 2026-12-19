@@ -1,4 +1,4 @@
-# EXCUR-Bench v0.1 — anonymized release
+# EXCUR-Bench v0.1.1 — anonymized release (corpus v0.1)
 
 **Anonymous submission for the DLI 2027 datasets-and-benchmarks track.**
 This package contains the generator, configuration, labels, baseline code,
@@ -78,6 +78,14 @@ real-anchor profile is provided for calibration and reproducibility only; do
 not attempt to re-identify the device, shipment, supplier or individual, and do
 not use the material for compliance, liability or insurance adjudication. See
 `docs/COMPLIANCE_AND_ACCESS.md` and `TERMS.md`.
+
+## Release notes
+
+v0.1.1 corrects T1 event matching in code and results to temporal IoU,
+updates `labels/calibration_card.*` to calibration card v0.2 (15/20 checks),
+fixes the datasheet suite list (the 100 link pairs are in `links.csv`, not a
+series suite), and records the corrected paper hash. Corpus v0.1 is unchanged
+from v0.1.0.
 
 ## Known limits
 
